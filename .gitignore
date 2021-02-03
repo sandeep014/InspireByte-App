@@ -1,0 +1,22 @@
+# OSX
+*.DS_Store
+
+# dependencies
+*/node_modules
+/node_modules
+*.REMOVED
+
+# production
+*/build
+
+# testing
+*/coverage
+
+# misc
+*.REMOVED.development
+*.REMOVED.local
+*.REMOVED.development.local
+*.REMOVED.test.local
+*.REMOVED.production.local
+*.prettierrc.js
+yarn-error.log

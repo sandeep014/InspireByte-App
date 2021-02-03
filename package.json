@@ -1,0 +1,30 @@
+{
+  "name": "simplifyskips-server",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "https://github.com/lunatolun/dts-server.git",
+  "author": "Tolun <toluntt@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon --max-old-space-size=10000 -r esm index.js --ignore 'web/'"
+  },
+  "dependencies": {
+    "axios": "^0.19.2",
+    "bcrypt": "^4.0.1",
+    "body-parser": "^1.19.0",
+    "bson-objectid": "^1.3.1",
+    "cors": "^2.8.5",
+    "date-fns": "^2.12.0",
+    "dotREMOVED": "^8.2.0",
+    "esm": "^3.2.25",
+    "express": "^4.17.1",
+    "express-jwt": "^5.3.3",
+    "helmet": "^3.22.0",
+    "jsonwebtoken": "^8.5.1",
+    "mongoose": "^5.9.9",
+    "node-schedule": "^1.3.2",
+    "nodemon": "^2.0.3",
+    "stripe": "^8.52.0"
+  }
+}
