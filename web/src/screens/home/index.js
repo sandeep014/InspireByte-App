@@ -284,7 +284,7 @@ const HomePage = () => {
             col='white'
             marg='0 0 30px 0'
           >
-            Less Stress. More Deals. Real Estate Simplified.
+            Less Stress. More Deal. Real Estate Simplified.
           </Heading>
 
           <StyledDiv maxWid='480px' noFlex>
