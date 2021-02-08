@@ -284,7 +284,7 @@ const HomePage = () => {
             col='white'
             marg='0 0 30px 0'
           >
-            Less Stress. More Deal. Real Estate Simplified.
+            Less Stress. More Deals. Real Estate Simplified.
           </Heading>
 
           <StyledDiv maxWid='480px' noFlex>
@@ -528,7 +528,7 @@ const HomePage = () => {
             </ButtonRow>
 
 
-          <Text col='white' size='17px' weight='500' marg='40px 10px 20px'>$497 Setup Fee Required</Text>
+          <Text col='white' size='17px' weight='500' marg='40px 10px 20px'>$247 Setup Fee Required</Text>
           <Text col='white' size='14px'>Non-Refundable Setup Fee. SimplifyREI Concierge will integrate all of your lead sources and take you through an in-depth walkthrough of your system.</Text>
 
           </PurchaseCard>
