@@ -115,6 +115,7 @@ const Footer = () => {
         <SecondCol isMobile={isMobile}>
           <Link to="/privacy">Privacy Policy</Link>
           <Link to="/agreement">User Agreement</Link>
+          <a href="https://app.linkmink.com/a/simplifyrei/727">Become Affiliate</a>
         </SecondCol>
 
         <ThirdCol isMobile={isMobile}>
