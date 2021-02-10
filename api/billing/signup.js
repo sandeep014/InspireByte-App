@@ -21,13 +21,14 @@ async function action(req, res) {
 
   billing.cardId = cardId
   billing.last4 = last4
+  
+  console.log("token: "+token);
+  console.log("email: "+user.email);
 
   const customer = await stripe.customers.create({
     email: user.email,
     source: token
   })
-  console.log(customer);
-  res.send(customer);
 
   billing.customerId = customer.id
 
