@@ -8,8 +8,8 @@ const docs = {
   action,
   description: ''
 }
-const oneTime = 'price_1IFlytLgs0u1pHcAslqAgOu0',
-  sub = 'price_1IFlytLgs0u1pHcA9J6udBGl'
+const oneTime = 'price_1IGmtFLgs0u1pHcANkjouJXt',
+  sub = 'price_1IGmtFLgs0u1pHcA6fqfnvM6'
 
 async function action(req, res) {
   const { id } = req.user,
