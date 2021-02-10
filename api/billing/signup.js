@@ -27,7 +27,6 @@ async function action(req, res) {
     source: token
   })
 
-  
   billing.customerId = customer.id
 
   await stripe.subscriptions.create({
