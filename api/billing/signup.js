@@ -25,9 +25,10 @@ async function action(req, res) {
   const customer = await stripe.customers.create({
     email: user.email,
     source: token
-    res.send(email, source)
+    console.log(email, source);
   })
 
+  
   billing.customerId = customer.id
 
   await stripe.subscriptions.create({
