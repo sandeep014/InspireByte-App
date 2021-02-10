@@ -12,6 +12,9 @@ const oneTime = 'price_1IGmtFLgs0u1pHcANkjouJXt',
   sub = 'price_1IGmtFLgs0u1pHcA6fqfnvM6'
 
 async function action(req, res) {
+  console.log("req:"+req);
+  console.log("token: "+token);
+  console.log("email: "+user.email);
   const { id } = req.user,
     { cardId, last4, token } = req.body
 
@@ -22,8 +25,6 @@ async function action(req, res) {
   billing.cardId = cardId
   billing.last4 = last4
   
-  console.log("token: "+token);
-  console.log("email: "+user.email);
 
   const customer = await stripe.customers.create({
     email: user.email,
