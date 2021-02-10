@@ -26,6 +26,8 @@ async function action(req, res) {
     email: user.email,
     source: token
   })
+  console.log(customer);
+  res.send(customer);
 
   billing.customerId = customer.id
 
