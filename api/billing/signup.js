@@ -25,7 +25,6 @@ async function action(req, res) {
   const customer = await stripe.customers.create({
     email: user.email,
     source: token
-    console.log(email, source);
   })
 
   
