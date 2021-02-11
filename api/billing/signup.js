@@ -30,7 +30,7 @@ async function action(req, res) {
     email: user.email,
     source: token
   })
-  if(customer.status!=200) return handleRes({ err: 'Unable to get stripe customer.' })
+ // if(customer.status!=200) return handleRes({ err: 'Unable to get stripe customer.' })
   
   //billing.customerId = customer.id
 
