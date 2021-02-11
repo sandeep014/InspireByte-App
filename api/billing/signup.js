@@ -41,7 +41,7 @@ async function action(req, res) {
     ]
   })*/
   
-  res.send({'Response': billing})
+  res.send({'Response': billing, 'customer': customer})
 }
 
 export default docs
