@@ -56,9 +56,10 @@ const SignupPaymentForm = ({
       token: token.id
     }
     
-    alert(JSON.stringify(data));
+    
 
     const res = await Api.post('/billing/signup', data)
+    alert(JSON.stringify(res));
     if(!res) return handleRes({ err: 'Unable to get stripe response.' });
 
     handleHelp()
