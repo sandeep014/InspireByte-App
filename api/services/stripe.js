@@ -9,6 +9,7 @@ const docs = {
 }
 
 async function action(req, res) {
+  alert("stripe.js");
   res.sendStatus(200)
   const { event } = req.body
   if(!event || event.type !== 'charge.succeeded') return
