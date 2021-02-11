@@ -30,8 +30,18 @@ async function action(req, res) {
     email: user.email,
     source: token
   })
+  if(customer.status!=200) return handleRes({ err: 'Unable to get stripe customer.' })
   
-  res.send({'billing': customer})
+  billing.customerId = customer.id
+
+ const susbscription = await stripe.subscriptions.create({
+    customer: customer.id,
+    items: [
+      { price: sub },
+    ]
+  })
+  
+  res.send({'Response': subscription})
 }
 
 export default docs
