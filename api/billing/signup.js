@@ -16,7 +16,7 @@ const oneTime = 'price_1IFlytLgs0u1pHcAslqAgOu0',
   sub = 'price_1IFlytLgs0u1pHcA9J6udBGl'
 
 async function action(req, res) {
-    alert("Testing");  
+    alert("Signup");  
     const { id } = req.user,
     { cardId, last4, token } = req.body
 
