@@ -249,7 +249,7 @@ const HomePage = () => {
 
   async function oneTime() {
     stripe.redirectToCheckout({
-      lineItems: [{price: 'price_1IFlytLgs0u1pHcAslqAgOu0', quantity: 1}],
+      lineItems: [{price: 'price_1IJhxzLgs0u1pHcADVJ2dH1S', quantity: 1}],
       mode: 'payment',
       /*
        * Do not rely on the redirect to the successUrl for fulfilling
