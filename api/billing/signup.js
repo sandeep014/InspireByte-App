@@ -18,7 +18,7 @@ const oneTime = 'price_1IFlytLgs0u1pHcAslqAgOu0',
 async function action(req, res) {
 
 
-  res.send(req)
+  res.send({'user':req.user})
 }
 
 export default docs
