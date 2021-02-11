@@ -16,10 +16,8 @@ const oneTime = 'price_1IFlytLgs0u1pHcAslqAgOu0',
   sub = 'price_1IFlytLgs0u1pHcA9J6udBGl'
 
 async function action(req, res) {
-  console.log("req:"+req);
-  console.log("token: "+token);
-  console.log("email: "+user.email);
-  const { id } = req.user,
+    alert("Testing");  
+    const { id } = req.user,
     { cardId, last4, token } = req.body
 
   const stripe = new Stripe(config.REMOVED_SK),
