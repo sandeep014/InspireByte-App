@@ -20,7 +20,7 @@ function SignUp({ history, handleRes, login, handleLoading }) {
     const affId = localStorage.getItem('affId')
     const res = await Api.post('/users/signup', { email, password, affId })
     handleLoading(null)
-    if(!res) return
+    if(!res) return handleRes({ err: 'Unable to get server response.' })
 
     localStorage.setItem('token', res.token)
     login(res.user)
