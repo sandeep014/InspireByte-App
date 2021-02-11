@@ -217,7 +217,7 @@ const connectCardData = [
   }
 ];
 
-const stripe = window.Stripe('pk_test_51IAFa9Lgs0u1pHcADossDFyB28WGL8trjQAjCTYmDw8clRi2UEabJbR0Cdlw3KG8ofNMjpVIQNEkhfxG8IqdfqoP00WSpltsrj')
+const stripe = window.Stripe('pk_live_51IAFa9Lgs0u1pHcAvYfZ6bMjLfWMIyhrLCoBv1Comeivb9hKjW0Kz7nXCaXzyuATUdWXhmfbFoC7Afc7Eorbt89D00Tua3pBQS')
 const HomePage = () => {
   const history = useHistory()
   function scrollToFeatures() {
