@@ -34,14 +34,22 @@ async function action(req, res) {
   
   billing.customerId = customer.id
 
- const susbscription = await stripe.subscriptions.create({
+ const subscription = await stripe.subscriptions.create({
     customer: customer.id,
     items: [
-      { price: sub },
+      { price: oneTime },
     ]
   })
+ 
+ billing.customerId = customer.id
+
+ const charge = await stripe.charges.create({
+    customer: customer.id,
+    amount: 1000,
+    currency: 'USD'
+  })
   
-   res.send({'subs': subscription})
+   res.send({'subs': charge})
   //res.send({'customer': JSON.parse(customer).id})
 }
 
