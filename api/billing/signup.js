@@ -13,7 +13,7 @@ const docs = {
 //price_1IFlytLgs0u1pHcA9J6udBGl
 
 const oneTime = 'price_1IFlytLgs0u1pHcAslqAgOu0',
-  sub = 'price_1IFlytLgs0u1pHcAslqAgOu0'
+  sub = 'price_1IFlytLgs0u1pHcA9J6udBGl'
 
 async function action(req, res) {
 

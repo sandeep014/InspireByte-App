@@ -231,7 +231,7 @@ const HomePage = () => {
 
   async function sub() {
     stripe.redirectToCheckout({
-      lineItems: [{price: 'price_1IFlytLgs0u1pHcAslqAgOu0', quantity: 1}],
+      lineItems: [{price: 'price_1IFlytLgs0u1pHcA9J6udBGl', quantity: 1}],
       mode: 'subscription',
       /*
        * Do not rely on the redirect to the successUrl for fulfilling
