@@ -25,7 +25,7 @@ function SignUp({ history, handleRes, login, handleLoading }) {
     //alert(JSON.stringify(res));
 
     localStorage.setItem('token', res.token)
-    alert(localStorage.getItem('token'));
+   // alert(localStorage.getItem('token'));
     login(res.user)
     history.push('/')
   }
