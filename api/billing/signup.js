@@ -41,7 +41,8 @@ async function action(req, res) {
     ]
   })*/
   
-  res.send({'customer': JSON.parse(customer).id})
+   res.send({'customer': customer.id})
+  //res.send({'customer': JSON.parse(customer).id})
 }
 
 export default docs
