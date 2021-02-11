@@ -17,9 +17,10 @@ const oneTime = 'price_1IFlytLgs0u1pHcAslqAgOu0',
 
 async function action(req, res) {
 
-  const {id} = req.user
+  const {id} = req.user,
+        { cardId, last4, token } = req.body
 
-  res.send({'user':req.body})
+  res.send({'cardID':cardId, 'last4': last4, 'token': token})
 }
 
 export default docs
