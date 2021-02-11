@@ -32,7 +32,7 @@ async function action(req, res) {
   })
  // if(customer.status!=200) return handleRes({ err: 'Unable to get stripe customer.' })
   
-  //billing.customerId = customer.id
+  billing.customerId = customer.id
 
  /*const susbscription = await stripe.subscriptions.create({
     customer: customer.id,
@@ -41,7 +41,7 @@ async function action(req, res) {
     ]
   })*/
   
-   res.send({'customer': customer.id})
+   res.send({'customer': billing})
   //res.send({'customer': JSON.parse(customer).id})
 }
 
