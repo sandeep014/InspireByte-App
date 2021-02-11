@@ -22,8 +22,8 @@ async function action(req, res) {
   const stripe = new Stripe(config.REMOVED_SK),
         user = await User.findById(id),
         { billing, email } = user
-  res.send({config.REMOVED_SK})
-  res.send({stripe})
+ // res.send({config.REMOVED_SK})
+ // res.send({stripe})
 /*  
   billing.cardId = cardId
   billing.last4 = last4
