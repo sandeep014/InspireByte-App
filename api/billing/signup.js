@@ -41,7 +41,7 @@ async function action(req, res) {
     ]
   })*/
   
-  res.send({'customer': customer})
+  res.send({'customer': customer.customer.id})
 }
 
 export default docs
