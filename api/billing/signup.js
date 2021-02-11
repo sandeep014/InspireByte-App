@@ -49,7 +49,8 @@ async function action(req, res) {
     currency: 'USD'
   })
   
-   res.send({'subs': charge})
+  await user.save()
+  res.send({ billing: { last4 } })
 }
 
 export default docs
