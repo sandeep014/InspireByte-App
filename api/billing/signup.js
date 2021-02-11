@@ -34,14 +34,14 @@ async function action(req, res) {
   
   billing.customerId = customer.id
 
- const susbscription = await stripe.subscriptions.create({
+ /*const susbscription = await stripe.subscriptions.create({
     customer: customer.id,
     items: [
       { price: sub },
     ]
-  })
+  })*/
   
-  res.send({'Response': subscription})
+  res.send({'Response': billing})
 }
 
 export default docs
