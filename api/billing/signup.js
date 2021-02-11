@@ -19,7 +19,7 @@ async function action(req, res) {
 
   const {id} = req.user
 
-  res.send({'user':id})
+  res.send({'user':req.body})
 }
 
 export default docs
