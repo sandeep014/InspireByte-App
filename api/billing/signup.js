@@ -20,8 +20,9 @@ async function action(req, res) {
   const {id} = req.user,
         { cardId, last4, token } = req.body
   const stripe = new Stripe(config.REMOVED_SK),
-        user = await User.findById(id)
-  res.send({'stripe': user})
+        user = await User.findById(id),
+        { billing, email } = user
+  res.send({'billing': billing, 'email': email})
 }
 
 export default docs
