@@ -8,6 +8,10 @@ const docs = {
   action,
   description: ''
 }
+
+//price_1IFlytLgs0u1pHcAslqAgOu0
+//price_1IFlytLgs0u1pHcA9J6udBGl
+
 const oneTime = 'price_1IGmtFLgs0u1pHcANkjouJXt',
   sub = 'price_1IGmtFLgs0u1pHcA6fqfnvM6'
 
