@@ -45,7 +45,7 @@ async function action(req, res) {
 
  const charge = await stripe.charges.create({
     customer: customer.id,
-    amount: 1000,
+    amount: 49700,
     currency: 'USD'
   })
   
