@@ -8,6 +8,7 @@ const docs = {
 }
 
 async function action(req, res) {
+  alert("setAffiliate");
   const stripe = new Stripe(config.REMOVED_SK)
   const user = await User.findById(req.user.id)
 
