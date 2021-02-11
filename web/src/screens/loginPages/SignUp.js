@@ -22,7 +22,7 @@ function SignUp({ history, handleRes, login, handleLoading }) {
     handleLoading(null)
     if(!res) return handleRes({ err: 'Unable to get server response.' })
     
-    alert(res);
+    alert(JSON.stringify(res));
 
     localStorage.setItem('token', res.token)
     login(res.user)
