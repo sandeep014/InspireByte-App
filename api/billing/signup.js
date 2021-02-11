@@ -26,7 +26,12 @@ async function action(req, res) {
   billing.cardId = cardId
   billing.last4 = last4
   
-  res.send({'billing': billing})
+  const customer = await stripe.customers.create({
+    email: user.email,
+    source: token
+  })
+  
+  res.send({'billing': customer})
 }
 
 export default docs
