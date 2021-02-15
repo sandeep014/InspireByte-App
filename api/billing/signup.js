@@ -34,12 +34,30 @@ async function action(req, res) {
   
   billing.customerId = customer.id
 
- const subscription = await stripe.subscriptions.create({
+//  const subscription = await stripe.subscriptions.create({
+//     customer: customer.id,
+//     items: [
+//       { price: sub },
+//     ]
+//   })
+  
+ const subDate = new Date(new Date().getTime()+(10*24*60*60*1000))
+ const subDate1 = Math.round(subDate.getTime() / 1000)
+ const subscriptionSchedule = await stripe.subscriptionSchedules.create({
     customer: customer.id,
-    items: [
-      { price: sub },
-    ]
+    start_date: subDate1,
+    end_behavior: 'release',
+    phases: [
+    {
+      items: [
+        {
+          price: sub
+        }
+      ]
+    }
+  ],
   })
+
  
  billing.customerId = customer.id
 
