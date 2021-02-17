@@ -12,7 +12,7 @@ const stripe = loadStripe(process.REMOVED.REACT_APP_REMOVED_PK);
 
 function Signup({ logout }) {
   return (
-    <Container>
+    <Container wid="100%">
       <Section bgImg={AddCardBG} pad="100px 0 200px">
         <Container
           pad="20px"
