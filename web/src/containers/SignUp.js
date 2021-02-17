@@ -16,7 +16,7 @@ function Signup({ logout }){
      <Section bgImg={AddCardBG} pad="100px 0 200px">
       <Container
       pad='20px'
-      marg='0 auto'
+      marg='0 0 0 20%'
       hasFlex
       flexDir='column'
       contentJustify='center'
