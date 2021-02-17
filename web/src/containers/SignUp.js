@@ -5,8 +5,8 @@ import { theme } from '../lib'
 
 import { Elements } from '@stripe/react-stripe-js'
 import { loadStripe } from '@stripe/stripe-js'
-import Block1 from "../assets/Block1.png";
-import AddCardBG from "../assets/card-bg.png";
+import Block1 from '../assets/Block1.png'
+import AddCardBG from '../assets/card-bg.png'
 
 const stripe = loadStripe(process.REMOVED.REACT_APP_REMOVED_PK)
 
