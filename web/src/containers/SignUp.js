@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { connect } from 'react-redux'
-import { Container, Text, SignupPaymentForm } from '../components'
+import { Container, Text, SignupPaymentForm, Section } from '../components'
 import { theme } from '../lib'
 
 import { Elements } from '@stripe/react-stripe-js'
