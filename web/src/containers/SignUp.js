@@ -12,7 +12,7 @@ function Signup({ logout }){
   return (
       <Container
       pad='20px'
-      marg='0 0 0 20%'
+      marg='0 auto'
       hasFlex
       flexDir='column'
       contentJustify='center'
