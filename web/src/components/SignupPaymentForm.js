@@ -26,7 +26,7 @@ const options = {
 }
 
 const SignupPaymentForm = ({
-  idx, handleRes, handleLoading, updateUser, handleHelp
+  idx, handleRes, handleLoading, updateUser, handleHelp, user
 }) => {
   const [code, setCode] = useState('')
 
@@ -62,9 +62,19 @@ const SignupPaymentForm = ({
   
     if(!res) return handleRes({ err: 'Unable to get stripe response.' });
 
+    window.$FROM.trackSignup(
+      {
+        email: user?.email || '',
+      }, 
+      function(){
+        console.log('callback received');
+      }
+    )
+
     handleHelp()
     updateUser(res)
     handleLoading(null)
+
   }
 
   return (
@@ -89,6 +99,12 @@ const SignupPaymentForm = ({
       </Container>
     </Container>
   )
+}
+const mapStateToProps = state => {
+  const { user } = state
+  return {
+    user
+  }
 }
 
 const mapDispatchToProps = dispatch => {
@@ -120,4 +136,4 @@ const mapDispatchToProps = dispatch => {
   }
 }
 
-export default connect(null, mapDispatchToProps)(SignupPaymentForm)
+export default connect(mapStateToProps, mapDispatchToProps)(SignupPaymentForm)

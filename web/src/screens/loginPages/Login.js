@@ -14,6 +14,9 @@ function Login({ history, handleRes, handleLoading, login }) {
     handleLoading('login')
 
     const res = await Api.post('/users/login', { email, password })
+    console.log(res);
+
+    
     handleLoading(null)
     if(!res) return
 
