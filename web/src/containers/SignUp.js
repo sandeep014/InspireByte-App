@@ -1,19 +1,15 @@
 import React, { useState } from 'react'
 import { connect } from 'react-redux'
-import { Container, Text, SignupPaymentForm, Section } from '../components'
+import { Container, Text, SignupPaymentForm} from '../components'
 import { theme } from '../lib'
 
 import { Elements } from '@stripe/react-stripe-js'
 import { loadStripe } from '@stripe/stripe-js'
-import Block1 from '../assets/Block1.png'
-import AddCardBG from '../assets/card-bg.png'
 
 const stripe = loadStripe(process.REMOVED.REACT_APP_REMOVED_PK)
 
 function Signup({ logout }){
   return (
-   <Container>
-     <Section bgImg={AddCardBG} pad='100px 0 200px'>
       <Container
       pad='20px'
       marg='0 0 0 20%'
@@ -49,8 +45,6 @@ function Signup({ logout }){
         </Text>
       </Container>
     </Container>
-   </Section>
-  </Container>
   )
 }
 
