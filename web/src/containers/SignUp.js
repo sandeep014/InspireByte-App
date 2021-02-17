@@ -28,7 +28,7 @@ function Signup({ logout }){
         </Text>
 
         <Text marg='5px 0 10px' size='13px' col={theme.GRAY_2}>
-          You will be billed a one-time nonrefundable setup fee of $497 and $199 monthly fee starting 10 days after signup.
+          You will be billed a one-time non-refundable setup fee of $497 and $199 monthly fee starting 10 days after signup.
         </Text>
 
         <Elements stripe={stripe}>
