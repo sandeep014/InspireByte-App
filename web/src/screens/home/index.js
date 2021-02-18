@@ -306,7 +306,11 @@ const HomePage = () => {
               textButton={theme.BLUE_1}
             />
 
-            <BookADemo onClick={() => (window.location = "/bookDemo")}>
+            <BookADemo
+              onClick={() =>
+                (window.location = "http://calendly.com/simplifyrei")
+              }
+            >
               Book A Demo
             </BookADemo>
           </ButtonRow>
@@ -395,7 +399,9 @@ const HomePage = () => {
               />
               <BookADemo
                 inverted
-                onClick={() => (window.location = "/bookDemo")}
+                onClick={() =>
+                  (window.location = "http://calendly.com/simplifyrei")
+                }
               >
                 Book A Demo
               </BookADemo>
@@ -517,7 +523,11 @@ const HomePage = () => {
                 borderColor="white"
                 onClick={() => history.push("/register")}
               />
-              <BookADemo onClick={() => (window.location = "/bookDemo")}>
+              <BookADemo
+                onClick={() =>
+                  (window.location = "http://calendly.com/simplifyrei")
+                }
+              >
                 Book A Demo
               </BookADemo>
             </ButtonRow>
