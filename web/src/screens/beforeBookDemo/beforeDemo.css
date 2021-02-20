@@ -2,9 +2,8 @@
   margin: 40px auto;
   width: 100%;
   max-width: 800px;
-  border: 1px solid #ccc;
+  border: 1px solid #eee;
   border-radius: 5px;
-  /* height: 100%; */
   height: 500px;
   overflow: hidden;
   position: relative;
@@ -65,7 +64,8 @@
 }
 
 /* Survey question text input*/
-.survey-question-text-input {
+.survey-question-text-input,
+.survey-question-input-wrapper input[type="tel"] {
   display: block;
   width: 100%;
   font-family: inherit;
@@ -75,22 +75,36 @@
   outline: none;
   border-radius: 0px;
   appearance: none;
-  background-image: none;
-  background-position: initial;
-  background-size: initial;
-  background-repeat: initial;
-  background-attachment: initial;
-  background-origin: initial;
-  background-clip: initial;
   transform: translateZ(0px);
-  font-size: 30px;
+  font-size: 25px;
   -webkit-font-smoothing: antialiased;
   line-height: unset;
   -webkit-text-fill-color: rgb(149, 150, 154);
   animation: 1ms ease 0s 1 normal none running native-autofill-in;
   transition: background-color 1e8s ease 0s, box-shadow 0.1s ease-out 0s;
-  box-shadow: rgb(149 150 154 / 30%) 0px 1px;
+  box-shadow: rgb(149 150 154 / 30%) 0px 2px;
   background-color: transparent !important;
+}
+
+.survey-question-input-wrapper .PhoneInputCountrySelect {
+}
+
+.survey-question-input-wrapper .PhoneInputCountry {
+  border-bottom: 2px solid rgb(149 150 154 / 30%);
+  margin-bottom: -2px;
+  margin-right: 20px;
+  padding: 0px 0px 8px;
+}
+
+.PhoneInputCountry .PhoneInputCountryIcon {
+  width: 45px;
+  height: 32px;
+  box-shadow: none;
+}
+
+.PhoneInputCountry .PhoneInputCountrySelectArrow {
+  font-size: 1.8rem;
+  font-weight: bold;
 }
 
 .input-text-wrapper .submit-zone {
@@ -98,6 +112,16 @@
   align-items: center;
   margin-top: 20px;
   margin-bottom: 20px;
+}
+
+.input-text-wrapper .validation-error {
+  padding: 8px 20px;
+  width: fit-content;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  margin: 20px 0;
+  color: #f00;
+  background-color: rgb(200 0 0 / 10%);
 }
 
 .input-text-wrapper .input-text-btn {
