@@ -1,16 +1,13 @@
-import React from 'react'
-import styled, { css }  from 'styled-components'
-import { useSelector, useDispatch } from 'react-redux'
+import React from "react";
+import styled, { css } from "styled-components";
+import { useSelector, useDispatch } from "react-redux";
 
-import Button2 from '../common/Button2'
-import Logo from '../../assets/Logo'
-import { theme } from '../../lib'
-import {
-  Text,
-  StyledDiv
-} from '../'
+import Button2 from "../common/Button2";
+import Logo from "../../assets/Logo";
+import { theme } from "../../lib";
+import { Text, StyledDiv } from "../";
 
-import { NavLink, useHistory } from 'react-router-dom'
+import { NavLink, useHistory } from "react-router-dom";
 
 const Container = styled.div`
   width: 100%;
@@ -21,19 +18,20 @@ const Container = styled.div`
   top: 0;
   left: 0;
   z-index: 10;
-`
+`;
 
 const BookADemo = styled.button`
-  border: ${props => props.inverted ? `3px solid ${theme.BLUE_1}` : '3px solid white'};
+  border: ${(props) =>
+    props.inverted ? `3px solid ${theme.BLUE_1}` : "3px solid white"};
   border-radius: 4px;
   background: transparent;
   width: 200px;
-  color: ${props => props.inverted ? `${theme.BLUE_1}` : 'white'};
+  color: ${(props) => (props.inverted ? `${theme.BLUE_1}` : "white")};
   font-size: 18px;
   font-weight: 500;
   margin-left: 30px;
   cursor: pointer;
-`
+`;
 
 const NavbarWrapper = styled.div`
   max-width: 1440px;
@@ -44,21 +42,22 @@ const NavbarWrapper = styled.div`
   align-items: center;
   justify-content: space-between;
 
-  ${window.innerWidth < 769 && css`
+  ${window.innerWidth < 769 &&
+  css`
     justify-content: center;
-  `}  
-`
+  `}
+`;
 
 const NavList = styled.ul`
   list-style: none;
   display: flex;
   align-items: center;
-`
+`;
 
 const NavListWrapper = styled.div`
   display: flex;
   align-items: center;
-`
+`;
 
 const NavItem = styled.li`
   font-size: 20px;
@@ -68,18 +67,18 @@ const NavItem = styled.li`
   a {
     color: ${theme.BLACK_5};
   }
-`
+`;
 
 const StyledImage = styled.img`
   width: 145px;
   height: 31px;
-`
+`;
 
 const NavButtonRow = styled(StyledDiv)`
   button {
-      display: none;
+    display: none;
   }
-`
+`;
 
 const MobileNavbar = () => (
   <div>
@@ -89,123 +88,138 @@ const MobileNavbar = () => (
       <NavItem>FAQs</NavItem>
     </NavList>
   </div>
-)
+);
 
 const Navbar = () => {
-  const stripe = window.Stripe('pk_live_51IAFa9Lgs0u1pHcAvYfZ6bMjLfWMIyhrLCoBv1Comeivb9hKjW0Kz7nXCaXzyuATUdWXhmfbFoC7Afc7Eorbt89D00Tua3pBQS')
-  const { user } = useSelector(state => state),
+  const stripe = window.Stripe(
+    "pk_live_51IAFa9Lgs0u1pHcAvYfZ6bMjLfWMIyhrLCoBv1Comeivb9hKjW0Kz7nXCaXzyuATUdWXhmfbFoC7Afc7Eorbt89D00Tua3pBQS"
+  );
+  const { user } = useSelector((state) => state),
     dispatch = useDispatch(),
     history = useHistory(),
-    isMobile = window.innerWidth < 768
+    isMobile = window.innerWidth < 768;
 
   function logout() {
     dispatch({
-      type: 'LOGOUT',
-      payload: null
-    })
+      type: "LOGOUT",
+      payload: null,
+    });
 
-    history.push('/')
+    history.push("/");
   }
 
   async function sub() {
-    stripe.redirectToCheckout({
-      lineItems: [{price: 'price_1IFlytLgs0u1pHcA9J6udBGl', quantity: 1}],
-      mode: 'subscription',
-      /*
-       * Do not rely on the redirect to the successUrl for fulfilling
-       * purchases, customers may not always reach the success_url after
-       * a successful payment.
-       * Instead use one of the strategies described in
-       * https://stripe.com/docs/payments/checkout/fulfill-orders
-       */
-      successUrl: 'https://simplifyrei.net/success',
-      cancelUrl: 'https://simplifyrei.net/cancel',
-    })
-    .then(a => console.log(a))
-    .catch(e => console.log(e))
+    stripe
+      .redirectToCheckout({
+        lineItems: [{ price: "price_1IFlytLgs0u1pHcA9J6udBGl", quantity: 1 }],
+        mode: "subscription",
+        /*
+         * Do not rely on the redirect to the successUrl for fulfilling
+         * purchases, customers may not always reach the success_url after
+         * a successful payment.
+         * Instead use one of the strategies described in
+         * https://stripe.com/docs/payments/checkout/fulfill-orders
+         */
+        successUrl: "https://simplifyrei.net/success",
+        cancelUrl: "https://simplifyrei.net/cancel",
+      })
+      .then((a) => console.log(a))
+      .catch((e) => console.log(e));
   }
 
   async function oneTime() {
-    stripe.redirectToCheckout({
-      lineItems: [{price: 'price_1IFlytLgs0u1pHcAslqAgOu0', quantity: 1}],
-      mode: 'payment',
-      /*
-       * Do not rely on the redirect to the successUrl for fulfilling
-       * purchases, customers may not always reach the success_url after
-       * a successful payment.
-       * Instead use one of the strategies described in
-       * https://stripe.com/docs/payments/checkout/fulfill-orders
-       */
-       successUrl: 'https://simplifyrei.net/success',
-       cancelUrl: 'https://simplifyrei.net/cancel',
-    })
-    .then(a => console.log(a))
-    .catch(e => console.log(e))
+    stripe
+      .redirectToCheckout({
+        lineItems: [{ price: "price_1IFlytLgs0u1pHcAslqAgOu0", quantity: 1 }],
+        mode: "payment",
+        /*
+         * Do not rely on the redirect to the successUrl for fulfilling
+         * purchases, customers may not always reach the success_url after
+         * a successful payment.
+         * Instead use one of the strategies described in
+         * https://stripe.com/docs/payments/checkout/fulfill-orders
+         */
+        successUrl: "https://simplifyrei.net/success",
+        cancelUrl: "https://simplifyrei.net/cancel",
+      })
+      .then((a) => console.log(a))
+      .catch((e) => console.log(e));
   }
 
   function handleScroll(sectionId) {
-    let location = document.getElementById(sectionId)
+    let location = document.getElementById(sectionId);
 
-    if(!location) {
-      history.push('/')
+    if (!location) {
+      history.push("/");
       setTimeout(() => {
-        location = document.getElementById(sectionId)
+        location = document.getElementById(sectionId);
         window.scrollTo({
-          top: location.offsetTop-100,
-          behavior: 'smooth'
-        })
-      }, 200)
+          top: location.offsetTop - 100,
+          behavior: "smooth",
+        });
+      }, 200);
 
-      return
+      return;
     }
 
     window.scrollTo({
-      top: location.offsetTop-100,
-      behavior: 'smooth'
-    })
+      top: location.offsetTop - 100,
+      behavior: "smooth",
+    });
   }
 
   return (
     <Container>
-      <NavbarWrapper style={{ padding: isMobile && '0 15px' }}>
+      <NavbarWrapper style={{ padding: isMobile && "0 15px" }}>
         {/* <StyledImage src={Logo} alt='Logo' /> */}
 
         <img
-          src={require('../../assets/logo.png')}
-          style={{cursor: 'pointer'}}
-          width='210px'
-          onClick={() => history.push('/')}
+          src={require("../../assets/logo.png")}
+          style={{ cursor: "pointer" }}
+          width="210px"
+          onClick={() => history.push("/")}
         />
 
         <NavListWrapper>
           <NavList>
-            {user
-              ? (
+            {user ? (
+              <React.Fragment>
+                <Text
+                  marg="0 55px 0 0"
+                  weight="600"
+                  size="13px"
+                  col={theme.BLUE_1}
+                >
+                  {user.email}
+                </Text>
+                <Button2 text="Logout" onClick={logout} />
+              </React.Fragment>
+            ) : (
+              !isMobile && (
                 <React.Fragment>
-                  <Text marg='0 55px 0 0' weight='600' size='13px' col={theme.BLUE_1}>{user.email}</Text>
-                  <Button2 text='Logout' onClick={logout} />
-                </React.Fragment>
-              ) : !isMobile && (
-                <React.Fragment>
-                  <NavItem onClick={() => handleScroll('features')}>Features</NavItem>
-                  <NavItem onClick={() => handleScroll('pricing')}>Pricing</NavItem>
-                  <NavItem onClick={() => handleScroll('faq')}>FAQ</NavItem>
+                  <NavItem onClick={() => handleScroll("features")}>
+                    Features
+                  </NavItem>
+                  <NavItem onClick={() => handleScroll("pricing")}>
+                    Pricing
+                  </NavItem>
+                  <NavItem onClick={() => handleScroll("faq")}>FAQ</NavItem>
                 </React.Fragment>
               )
-            }
+            )}
           </NavList>
           {!user && (
             <NavButtonRow>
               <Button2
                 bgColor={theme.BLUE_1}
-                text='Start Here'
-                borderColor='white'
-                color='white'
-                onClick={() => history.push('/register')}
+                text="Start Here"
+                borderColor="white"
+                color="white"
+                onClick={() => history.push("/register")}
               />
               <BookADemo
                 inverted
-                onClick={() => window.location = 'http://calendly.com/simplifyrei' }
+                onClick={() => (window.location = "/bookDemo")}
               >
                 Book A Demo
               </BookADemo>
@@ -214,7 +228,7 @@ const Navbar = () => {
         </NavListWrapper>
       </NavbarWrapper>
     </Container>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;

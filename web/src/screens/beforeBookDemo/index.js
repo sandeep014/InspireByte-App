@@ -1,57 +1,143 @@
 import React, { useState } from "react";
+import PhoneInput from "react-phone-number-input";
 import { CSSTransition, SwitchTransition } from "react-transition-group";
 import "./beforeDemo.css";
+import "react-phone-number-input/style.css";
 
 const quesitonTypes = {
   TEXT_INPUT: 0,
   CHOICE: 1,
 };
 
-const SurveyQuestionTextInput = ({ onSubmit }) => {
+const SurveyQuestionPhoneInput = ({ onSubmit }) => {
+  const [error, setError] = useState("");
   const [inp, setInp] = useState("");
+
   const handleMouseDown = (e) => {
-    console.log("fine", e.keyCode);
-    if (e.key === "Enter") {
-      onSubmit(inp);
+    if (e.key === "Enter" && inp !== "") {
+      handleSubmit();
     }
   };
 
+  const handleSubmit = () => {
+    onSubmit(inp);
+  };
+
   return (
-    <div className="input-text-wrapper">
-      <input
-        onChange={(e) => {
-          setInp(e.target.value);
-        }}
-        type="text"
-        className="survey-question-text-input"
+    <TextInputScaffold onSubmit={handleSubmit} error={error}>
+      <PhoneInput
+        country="US"
+        value={inp}
+        onChange={setInp}
         onKeyDown={handleMouseDown}
       />
+    </TextInputScaffold>
+  );
+};
 
-      <div className="submit-zone">
-        <button
-          className="btn input-text-btn"
-          onClick={() => {
-            onSubmit(inp);
-          }}
-        >
-          <span className="title">OK</span>
-          <span>
-            <svg height="13" width="16">
-              <path d="M14.293.293l1.414 1.414L5 12.414.293 7.707l1.414-1.414L5 9.586z"></path>
-            </svg>
-          </span>
-        </button>
+const SurveyQuestionEmailInput = ({ onSubmit }) => {
+  const [error, setError] = useState("");
+  const [value, setValue] = useState("");
 
-        <div class="">
-          press <strong>Enter ↵</strong>
+  const handleSubmit = (value) => {
+    const isValidEmail = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/.test(
+      value
+    );
+
+    if (isValidEmail) {
+      setError("");
+      onSubmit(value);
+    } else {
+      setError("Invalid email");
+    }
+  };
+  return (
+    <TextInputScaffold onSubmit={handleSubmit} error={error}>
+      <CommonTextInputField
+        type="text"
+        onSubmit={handleSubmit}
+        value={value}
+        setValue={setValue}
+        onBl
+      />
+    </TextInputScaffold>
+  );
+};
+
+const SurveyQuestionTextInput = ({ onSubmit }) => {
+  const [value, setValue] = useState("");
+  const handleSubmit = () => {
+    onSubmit(value);
+  };
+
+  return (
+    <TextInputScaffold onSubmit={handleSubmit}>
+      <CommonTextInputField
+        type="email"
+        onSubmit={handleSubmit}
+        value={value}
+        setValue={setValue}
+      />
+    </TextInputScaffold>
+  );
+};
+
+// scafolding component for text inputs
+const TextInputScaffold = ({ error, onSubmit, children }) => {
+  return (
+    <div className="input-text-wrapper">
+      {children}
+
+      {error ? (
+        <div className="validation-error">{error}</div>
+      ) : (
+        <div className="submit-zone">
+          <button
+            className="btn input-text-btn"
+            onClick={() => {
+              onSubmit();
+            }}
+          >
+            <span className="title">OK</span>
+            <span>
+              <svg height="13" width="16">
+                <path d="M14.293.293l1.414 1.414L5 12.414.293 7.707l1.414-1.414L5 9.586z"></path>
+              </svg>
+            </span>
+          </button>
+
+          <div class="">
+            press <strong>Enter ↵</strong>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
 
+const CommonTextInputField = ({ value, setValue, type, onSubmit }) => {
+  // const [inp, setInp] = useState("");
+
+  const handleMouseDown = (e) => {
+    if (e.key === "Enter" && value !== "") {
+      onSubmit(value);
+    }
+  };
+
+  return (
+    <input
+      onChange={(e) => {
+        setValue(e.target.value);
+      }}
+      type={type}
+      value={value}
+      className="survey-question-text-input"
+      onKeyDown={handleMouseDown}
+    />
+  );
+};
+
 const SurveyQuestionChoiceInput = ({ answer, onSubmit, choices }) => {
-  console.log("s", answer);
   return (
     <div className="survey-choices">
       {choices.map((choice, index) => (
@@ -75,8 +161,6 @@ const SurveyQuestionChoiceInput = ({ answer, onSubmit, choices }) => {
 };
 
 const SurveyQuestionItem = ({ index, question, answer, onSubmit }) => {
-  console.log("not", question, answer);
-  let title = "henok";
   return (
     <div className="survey-question-item">
       <div className="survey-question-wrapper">
@@ -125,12 +209,12 @@ const questions = [
   {
     title: "Your email address?",
     type: quesitonTypes.TEXT_INPUT,
-    inputTaker: SurveyQuestionTextInput,
+    inputTaker: SurveyQuestionEmailInput,
   },
   {
     title: "What number can we contact you on?  ",
     type: quesitonTypes.TEXT_INPUT,
-    inputTaker: SurveyQuestionTextInput,
+    inputTaker: SurveyQuestionPhoneInput,
   },
   {
     title: "What volume of deals are you currently doing?  ",
@@ -144,6 +228,12 @@ const questions = [
       ],
     },
   },
+
+  {
+    title: "How did you hear about SimplifyREI?",
+    type: quesitonTypes.TEXT_INPUT,
+    inputTaker: SurveyQuestionTextInput,
+  },
 ];
 
 export const BasicSurvey = () => {
@@ -155,8 +245,8 @@ export const BasicSurvey = () => {
   const handleAnswerSubmit = (index, answer) => {
     let newAnswer = [...answers];
     newAnswer[index] = answer;
-    setAnswers(newAnswer);
 
+    setAnswers(newAnswer);
     handleNext();
   };
 
