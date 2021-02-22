@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import styled, { css } from "styled-components";
 import { Link, useHistory } from "react-router-dom";
 import { theme } from "../../lib";
@@ -61,8 +61,25 @@ const BookADemo = styled.button`
   color: ${(props) => (props.inverted ? `${theme.BLUE_1}` : "white")};
   font-size: 18px;
   font-weight: 500;
-  margin-left: 30px;
+  margin:0 30px;
   cursor: pointer;
+`;
+
+const BookBDemo = styled.button`
+  border: ${(props) =>
+    props.inverted ? "3px solid white" : `3px solid ${theme.BLUE_90}`};
+  height: 50px;
+  border-radius: 4px;
+  background: ${(props) => (props.inverted ? "white" : `${theme.BLUE_90}`)};
+  width: 200px;
+  color: ${(props) => (props.inverted ? `${theme.BLUE_90}` : "white")};
+  font-size: 18px;
+  font-weight: 500;
+  margin:0 30px;
+  cursor: pointer;
+  &:focus {
+    outline: 0;
+  }
 `;
 
 const ListNumber = styled.span`
@@ -238,6 +255,8 @@ const HomePage = () => {
       behavior: "smooth",
     });
   }
+
+  const [isAnnual, setIsAnnual] = useState(false);
 
   async function sub() {
     stripe
@@ -419,55 +438,6 @@ const HomePage = () => {
         </StyledDiv>
       </Section>
 
-      {/*
-        <Section bgImg={Block5} flexDirection='column' >
-          <Heading
-            level={2}
-            col='white'
-            size='48px'
-            marg='0 0 42px 0'
-            ta='center'
-          >
-            Get higher hit rates and Unmatched accuracy
-          </Heading>
-
-          <StyledDiv>
-            <ImageWrapper maxWid='725px'>
-              <Image src={DataSS} />
-            </ImageWrapper>
-
-            <StyledDiv justifyContent='center' flexDirection='column'>
-              <RateList>
-                {sectionThreeTitles.map((item, index) => (
-                  <ListItem>
-                    <ListNumber>{index + 1}</ListNumber>
-                    <Text weight={700} size='22px' col='white' opacity='0.8'>
-                      {item}
-                    </Text>
-                  </ListItem>
-                ))}
-              </RateList>
-
-              <Button2
-                marg='0 0 0 40px'
-                text='Start Here'
-                onClick={() => history.push('/register')}
-                color='white'
-                borderColor='white'
-                bgColor='transparent'
-                width='400px'
-              />
-            </StyledDiv>
-          </StyledDiv>
-        </Section>
-      */}
-
-      {/*
-          <Pricing />
-      */}
-
-      {/* <Customers /> */}
-
       <PurchaseSection id="pricing">
         <StyledDiv
           bgSize="100% 100%"
@@ -483,17 +453,17 @@ const HomePage = () => {
               marg="0 0 16px 0"
               ta="center"
             >
-              Monthly
+              {isAnnual ? 'Annually' : 'Monthly'}
             </Heading>
 
             <Text
-              col="white"
+              col={theme.BLUE_90}
               size="36px"
               ta="center"
               marg="0 0 13px 0"
               pos="relative"
             >
-              $199/mo
+              {isAnnual ? '$2197/yr' : '$199/mo'}
             </Text>
 
             <StyledDiv marg="0 0 50px 0" flexDirection="column">
@@ -517,6 +487,16 @@ const HomePage = () => {
             </StyledDiv>
 
             <ButtonRow>
+              <BookBDemo onClick={() => setIsAnnual(false)} inverted={isAnnual}>
+                Monthly
+              </BookBDemo>
+
+              <BookBDemo onClick={() => setIsAnnual(true)} inverted={!isAnnual}>
+                Anual
+              </BookBDemo>              
+            </ButtonRow>
+
+            {/* <ButtonRow>
               <Button2
                 bgColor="white"
                 text="Start Here"
@@ -529,8 +509,8 @@ const HomePage = () => {
                 }
               >
                 Book A Demo
-              </BookADemo>
-            </ButtonRow>
+              </BookADemo>              
+            </ButtonRow> */}
 
             <Text col="white" size="17px" weight="500" marg="40px 10px 20px">
               $497 Setup Fee Required
@@ -634,8 +614,10 @@ const HomePage = () => {
 
       <Section bgImg={Block3} pad="80px 20px">
         <HoopsTitle level={3} size="2rem" col="white" ta="center" wid="100%">
-          AUTOMATED WORKFLOWS. TRACK YOUR KPIS. LESS STRESS. MORE DEALS.
+          SIMPLE FOLLOW-UP FOR REAL ESTATE INVESTORS
+          <BookBDemo onClick={() => (window.location = "/bookDemo")}>BOOK A DEMO</BookBDemo>
         </HoopsTitle>
+        
       </Section>
     </Container>
   );
