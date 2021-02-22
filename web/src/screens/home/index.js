@@ -457,7 +457,7 @@ const HomePage = () => {
               marg="0 0 13px 0"
               pos="relative"
             >
-              {isAnnual ? '$2197/mo' : '$199/mo'}
+              {isAnnual ? '$2197/yr' : '$199/mo'}
             </Text>
 
             <StyledDiv marg="0 0 50px 0" flexDirection="column">
@@ -604,8 +604,10 @@ const HomePage = () => {
 
       <Section bgImg={Block3} pad="80px 20px">
         <HoopsTitle level={3} size="2rem" col="white" ta="center" wid="100%">
-          AUTOMATED WORKFLOWS. TRACK YOUR KPIS. LESS STRESS. MORE DEALS.
+          SIMPLE FOLLOW-UP FOR REAL ESTATE INVESTORS
+          <BookBDemo onClick={() => (window.location = "/bookDemo")}>BOOK A DEMO</BookBDemo>
         </HoopsTitle>
+        
       </Section>
     </Container>
   );
