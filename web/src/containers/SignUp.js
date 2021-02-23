@@ -81,7 +81,7 @@ const PurchaseItem = styled.div`
 `;
 
 const Signup = ({ logout }) => {
-  const [method, setMethod] = useState('');
+  const [method, setMethod] = useState('monthly');
 
   function scrollToCard() {
     const location = document.getElementById("card-section");
@@ -196,7 +196,7 @@ const Signup = ({ logout }) => {
             </Text>
 
             <Elements stripe={stripe}>
-              <SignupPaymentForm idx={0} update={true} />
+              <SignupPaymentForm idx={0} update={true} method={method}/>
             </Elements>
           </Container>
 
