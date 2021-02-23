@@ -492,7 +492,7 @@ const HomePage = () => {
               </BookBDemo>
 
               <BookBDemo onClick={() => setIsAnnual(true)} inverted={!isAnnual}>
-                Anual
+                Annual
               </BookBDemo>              
             </ButtonRow>
 
