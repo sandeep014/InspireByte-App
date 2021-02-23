@@ -18,7 +18,10 @@ const oneTime = 'price_1IJhxzLgs0u1pHcADVJ2dH1S',
 async function action(req, res) {
 
   const {id} = req.user,
-        { cardId, last4, token } = req.body
+        { cardId, last4, token, sub_type } = req.body
+  if(sub_type=='annual'){
+          sub = 'price_1INi2DLgs0u1pHcAtkKYkz7w'
+        }
   const stripe = new Stripe(config.REMOVED_SK),
         user = await User.findById(id),
         { billing, email } = user
