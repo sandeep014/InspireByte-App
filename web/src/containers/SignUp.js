@@ -1,19 +1,175 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { connect } from "react-redux";
-import { Container, Text, SignupPaymentForm, Section } from "../components";
+import styled, { css } from "styled-components";
+import { 
+  Container, 
+  Text, 
+  SignupPaymentForm, 
+  Section,
+  StyledDiv,
+  Heading
+} from "../components";
 import { theme } from "../lib";
+
+import TickIcon from "../assets/TickIcon";
+import Monthly from "../assets/Monthly";
 
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
-import Block1 from "../assets/Block1.png";
 import AddCardBG from "../assets/card-bg.png";
 
 const stripe = loadStripe(process.REMOVED.REACT_APP_REMOVED_PK);
 
-function Signup({ logout }) {
+const PurchaseSection = styled.section`
+  background-color: ${theme.GRAY_10};
+`;
+
+const ButtonRow = styled(StyledDiv)`
+  ${window.innerWidth < 769 &&
+  css`
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  `}
+`;
+
+const BookBDemo = styled.button`
+  border: ${(props) =>
+    props.inverted ? "3px solid white" : `3px solid ${theme.BLUE_90}`};
+  height: 50px;
+  border-radius: 4px;
+  background: ${(props) => (props.inverted ? "white" : `${theme.BLUE_90}`)};
+  width: 200px;
+  color: ${(props) => (props.inverted ? `${theme.BLUE_90}` : "white")};
+  font-size: 18px;
+  font-weight: 500;
+  margin:0 30px;
+  cursor: pointer;
+  &:focus {
+    outline: 0;
+  }
+`;
+
+
+const PurchaseCard = styled.div`
+  padding: 100px 145px;
+  background-color: ${(props) => props.bgColor && props.bgColor};
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  ${window.innerWidth < 769 &&
+  css`
+    padding: 0 15px;
+  `}
+`;
+
+const PurchaseItem = styled.div`
+  color: ${theme.WHITE};
+  font-size: 16px;
+  opacity: 0.8;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  opacity: ${(props) => props.disabled && "0.5"};
+
+  svg {
+    margin-right: 10px;
+  }
+`;
+
+const Signup = ({ logout }) => {
+  const [method, setMethod] = useState('monthly');
+
+  function scrollToCard() {
+    const location = document.getElementById("card-section");
+
+    window.scrollTo({
+      top: location.offsetTop - 100,
+      behavior: "smooth",
+    });
+  }
+
+  useEffect(() => {
+    if(method === '') return;
+    scrollToCard();
+  }, [method])
+
+
+
   return (
     <Container wid="100%">
-      <Section bgImg={AddCardBG} pad="100px 0 200px">
+      <PurchaseSection id="pricing">
+        <StyledDiv
+          bgSize="100% 100%"
+          bgImg={require("../assets/Pricing.png")}
+        >
+          <PurchaseCard>
+            <Monthly width="60" height="60" style={{ marginBottom: "40px" }} />
+
+            <Heading
+              level={2}
+              col="white"
+              size="48px"
+              marg="0 0 16px 0"
+              ta="center"
+            >
+              {method ==='annual' ? 'Annually' : 'Monthly'}
+            </Heading>
+
+            <Text
+              col={theme.BLUE_90}
+              size="36px"
+              ta="center"
+              marg="0 0 13px 0"
+              pos="relative"
+            >
+              {method ==='annual' ? '$2197/yr' : '$199/mo'}
+            </Text>
+
+            <StyledDiv marg="0 0 50px 0" flexDirection="column">
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>Centralize all communication in one place</span>
+              </PurchaseItem>
+
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>Automations designed to maximize your business</span>
+              </PurchaseItem>
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>1 Hour 1 on 1 Onboarding Call</span>
+              </PurchaseItem>
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>Unlimited Users</span>
+              </PurchaseItem>
+            </StyledDiv>
+
+            <ButtonRow>
+              <BookBDemo onClick={() => setMethod('monthly')} inverted={method === 'annual'}>
+                Monthly
+              </BookBDemo>
+
+              <BookBDemo onClick={() => setMethod('annual')} inverted={method === 'monthly' || method === ''}>
+                Anual
+              </BookBDemo>              
+            </ButtonRow>
+            <Text col="white" size="17px" weight="500" marg="40px 10px 20px">
+              $497 Setup Fee Required
+            </Text>
+            <Text col="white" size="14px">
+              Non-Refundable Setup Fee. SimplifyREI Concierge will integrate all
+              of your lead sources and take you through an in-depth walkthrough
+              of your system.
+            </Text>
+          </PurchaseCard>         
+        </StyledDiv>
+      </PurchaseSection>
+      <Section id="card-section" bgImg={AddCardBG} pad="100px 0 200px">
         <Container
           pad="20px"
           marg="0 0 0 20%"
@@ -36,11 +192,11 @@ function Signup({ logout }) {
 
             <Text marg="5px 0 10px" size="13px" col={theme.GRAY_2}>
               You will be billed a one time non-refundable setup fee of $497 and
-              $199 monthly fee starting 10 days after signup.
+              {method === 'annual' ? ' $2197 annual' : ' $199 monthly'} fee starting 10 days after signup.
             </Text>
 
             <Elements stripe={stripe}>
-              <SignupPaymentForm idx={0} update={true} />
+              <SignupPaymentForm idx={0} update={true} method={method}/>
             </Elements>
           </Container>
 

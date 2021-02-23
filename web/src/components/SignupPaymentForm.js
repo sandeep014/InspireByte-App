@@ -26,7 +26,7 @@ const options = {
 }
 
 const SignupPaymentForm = ({
-  idx, handleRes, handleLoading, updateUser, handleHelp, user
+  idx, handleRes, handleLoading, updateUser, handleHelp, user, method
 }) => {
   const [code, setCode] = useState('')
 
@@ -53,7 +53,8 @@ const SignupPaymentForm = ({
     const data = {
       cardId: paymentMethod.id,
       last4: paymentMethod.card.last4,
-      token: token.id
+      token: token.id,
+      sub_type: method,
     }
     
    
