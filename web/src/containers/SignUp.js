@@ -91,11 +91,11 @@ const Signup = ({ logout }) => {
       behavior: "smooth",
     });
   }
-
-  useEffect(() => {
-    if(method === '') return;
+  
+  const selectMethod = (str_method) => {
+    setMethod(str_method)
     scrollToCard();
-  }, [method])
+  }
 
 
 
@@ -150,11 +150,11 @@ const Signup = ({ logout }) => {
             </StyledDiv>
 
             <ButtonRow>
-              <BookBDemo onClick={() => setMethod('monthly')} inverted={method === 'annual'}>
+              <BookBDemo onClick={() => selectMethod('monthly')} inverted={method === 'monthly'}>
                 Monthly
               </BookBDemo>
 
-              <BookBDemo onClick={() => setMethod('annual')} inverted={method === 'monthly' || method === ''}>
+              <BookBDemo onClick={() => selectMethod('annual')} inverted={method === 'annual'}>
                 Anual
               </BookBDemo>              
             </ButtonRow>
