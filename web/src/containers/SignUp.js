@@ -132,20 +132,44 @@ const Signup = ({ logout }) => {
             <StyledDiv marg="0 0 50px 0" flexDirection="column">
               <PurchaseItem style={{ alignSelf: "center" }}>
                 <TickIcon />
-                <span>Centralize all communication in one place</span>
+                <span>Unlimited Users</span>
               </PurchaseItem>
 
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>MAO and Rehab Calculator</span>
+              </PurchaseItem>
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>Automatic Electronic Signatures ( JVS, Addendums, Purchase, etc)</span>
+              </PurchaseItem>
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>Campaign KPI Tracking</span>
+              </PurchaseItem>
+               <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>Customizable Drip Campaigns</span>
+              </PurchaseItem>
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>Zillow Property Integration</span>
+              </PurchaseItem>
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>Automated Team Tasks</span>
+              </PurchaseItem>
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>Centralize all communication in one place</span>
+              </PurchaseItem>
               <PurchaseItem style={{ alignSelf: "center" }}>
                 <TickIcon />
                 <span>Automations designed to maximize your business</span>
               </PurchaseItem>
               <PurchaseItem style={{ alignSelf: "center" }}>
                 <TickIcon />
-                <span>1 Hour 1 on 1 Onboarding Call</span>
-              </PurchaseItem>
-              <PurchaseItem style={{ alignSelf: "center" }}>
-                <TickIcon />
-                <span>Unlimited Users</span>
+                <span>1 hour onboarding with our awesome team</span>
               </PurchaseItem>
             </StyledDiv>
 
@@ -155,7 +179,7 @@ const Signup = ({ logout }) => {
               </BookBDemo>
 
               <BookBDemo onClick={() => selectMethod('annual')} inverted={method === 'annual'}>
-                Anual
+                Annual
               </BookBDemo>              
             </ButtonRow>
             <Text col="white" size="17px" weight="500" marg="40px 10px 20px">
