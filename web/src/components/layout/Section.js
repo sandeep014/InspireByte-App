@@ -13,6 +13,7 @@ const StyledSection = styled.section`
   align-items: ${props => props.alignItems && props.alignItems};
   min-height: ${props => (props.minHt ? props.minHt : 'auto')};
   position: relative;
+  background-blend-mode: multiply;
 
   ${window.innerWidth < 769 && css`
     justify-content: center;
