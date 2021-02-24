@@ -639,7 +639,7 @@ const HomePage = () => {
       <Section bgImg={Block3} pad="80px 20px">
         <HoopsTitle level={3} size="2rem" col="white" ta="center" wid="100%">
           SIMPLE FOLLOW-UP FOR REAL ESTATE INVESTORS
-          <BookBDemo onClick={() => (window.location = "/bookDemo")}>BOOK A DEMO</BookBDemo>
+          <BookBDemo onClick={() => (window.location = "http://calendly.com/simplifyrei")}>BOOK A DEMO</BookBDemo>
         </HoopsTitle>
         
       </Section>
