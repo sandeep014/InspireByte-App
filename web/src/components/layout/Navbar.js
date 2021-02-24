@@ -219,7 +219,7 @@ const Navbar = () => {
               />
               <BookADemo
                 inverted
-                onClick={() => (window.location = "/bookDemo")}
+                onClick={() => (window.location = "http://calendly.com/simplifyrei")}
               >
                 Book A Demo
               </BookADemo>
