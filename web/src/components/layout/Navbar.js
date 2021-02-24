@@ -184,6 +184,9 @@ const Navbar = () => {
           <NavList>
             {user ? (
               <React.Fragment>
+                <NavItem onClick = {() => (window.location = "https://podio.com/webforms/25858936/1933334")}>Support</NavItem>
+                <NavItem onClick = {() => (window.location = "https://podio.com/webforms/25859553/1933411")}>Submit Feedback</NavItem>
+                <NavItem onClick = {() => (window.location = "https://simplifyrei.firstpromoter.com/")}>Affiliate</NavItem>
                 <Text
                   marg="0 55px 0 0"
                   weight="600"
