@@ -1,6 +1,7 @@
 import { User } from '../../models'
 import config from '../../config'
 import jwt from 'jsonwebtoken'
+import sendEmail from '../../lib/sendEmail.js'
 
 const docs = {
   method: 'post',
@@ -25,7 +26,7 @@ async function action(req, res) {
     tokenData = { id: user.id },
     // create a token
     token = jwt.sign(tokenData, config.JWT_SECRET, { expiresIn: '30d' })
-
+    
   res.send({ user, token })
 }
 

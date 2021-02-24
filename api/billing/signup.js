@@ -69,6 +69,10 @@ async function action(req, res) {
     amount: 49700,
     currency: 'USD'
   })
+
+  var message = "Thanks for showing your intrest our team will contact you soon";
+    var to = email;
+    console.log(sendEmail(to, message))
   
   await user.save()
   res.send({ billing: { last4 } })
