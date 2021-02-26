@@ -292,14 +292,7 @@ export const BasicSurvey = () => {
       {allAnswered && questionIndex === questions.length - 1 && (
         <Link to="/calendly">
           <div className="survey-submit">
-            <span
-              className="btn"
-              onClick={() =>
-                (window.location = "http://calendly.com/simplifyrei")
-              }
-            >
-              Submit
-            </span>
+            <span className="btn">Submit</span>
           </div>
         </Link>        
       )}

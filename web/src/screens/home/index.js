@@ -346,7 +346,7 @@ const HomePage = () => {
 
         <StyledDiv justifyContent="center">
           <ImageWrapper>
-            <Image width="auto" height="auto" src={SSMain} />
+            <Image width="auto" height="auto" src={DisplayImg} />
           </ImageWrapper>
         </StyledDiv>
       </Section>
