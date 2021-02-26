@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components'
 
 const StyledDiv = styled.div`
-  display: flex;
+  display: ${props => (props.display ? props.display : 'flex')};
   flex: ${props => (props.noFlex ? 0 : 1)};
   justify-content: ${props =>
     props.justifyContent && props.justifyContent};
@@ -16,11 +16,13 @@ const StyledDiv = styled.div`
   min-height: ${props => props.minHeight && props.minHeight};
   flex-basis: ${window.innerWidth < 769 && '100%'};
   border-radius: ${props => (props.hasRadius ? props.hasRadius : 0)};
-  background-color: ${props => props.bgColor && props.bgColor};
+  background-blend-mode: multiply;  
   background: url(${props => props.bgImg}) no-repeat;
+  background-color: ${props => props.bgColor && props.bgColor};
   height: ${props => props.ht && props.ht};
   flex-wrap: wrap;
   background-size: ${props => props.bgSize && props.bgSize}
+  position: ${props => props.position && props.position};
 
   ${window.innerWidth < 769 && css`
     align-items: center;

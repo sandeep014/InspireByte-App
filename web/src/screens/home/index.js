@@ -21,6 +21,7 @@ import Block4 from "../../assets/Block4.png";
 import HomeTrees from "../../assets/HomeTrees";
 import Annually from "../../assets/Annually";
 import TickIcon from "../../assets/TickIcon";
+import DisplayImg from "../../assets/displayScreen.png";
 import Pin from "../../assets/Pin.png";
 import Pricing from "./Pricing";
 import Table from "../../assets/Table.png";
@@ -67,12 +68,12 @@ const BookADemo = styled.button`
 
 const BookBDemo = styled.button`
   border: ${(props) =>
-    props.inverted ? "3px solid white" : `3px solid ${theme.BLUE_90}`};
+    props.inverted ? "3px solid white" : `3px solid ${theme.BLUE_1}`};
   height: 50px;
   border-radius: 4px;
-  background: ${(props) => (props.inverted ? "white" : `${theme.BLUE_90}`)};
+  background: ${(props) => (props.inverted ? "white" : `${theme.BLUE_1}`)};
   width: 200px;
-  color: ${(props) => (props.inverted ? `${theme.BLUE_90}` : "white")};
+  color: ${(props) => (props.inverted ? `${theme.BLUE_1}` : "white")};
   font-size: 18px;
   font-weight: 500;
   margin:0 30px;
@@ -116,12 +117,12 @@ const PurchaseSection = styled.section`
 `;
 
 const PurchaseCard = styled.div`
-  padding: 100px 145px;
+  padding: 50px 145px;
   background-color: ${(props) => props.bgColor && props.bgColor};
+  max-width: 60%;
   display: flex;
   flex: 1;
-  flex-direction: column;
-  justify-content: center;
+  flex-direction: column;  
   align-items: center;
 
   ${window.innerWidth < 769 &&
@@ -213,6 +214,13 @@ const ButtonRow = styled(StyledDiv)`
     flex-direction: column;
     align-items: center;
   `}
+`;
+
+
+const StyledDisplayImg = styled.img`
+    position: absolute;
+    bottom: -20px;
+    right: 0px;
 `;
 
 const sectionThreeTitles = [
@@ -442,10 +450,10 @@ const HomePage = () => {
         <StyledDiv
           bgSize="100% 100%"
           bgImg={require("../../assets/Pricing.png")}
+          bgColor={'#aaa'}
+          position="relative"
         >
           <PurchaseCard>
-            <Monthly width="60" height="60" style={{ marginBottom: "40px" }} />
-
             <Heading
               level={2}
               col="white"
@@ -457,7 +465,7 @@ const HomePage = () => {
             </Heading>
 
             <Text
-              col={theme.BLUE_90}
+              col={theme.BLUE_1}
               size="36px"
               ta="center"
               marg="0 0 13px 0"
@@ -467,35 +475,6 @@ const HomePage = () => {
             </Text>
 
             <StyledDiv marg="0 0 50px 0" flexDirection="column">
-              <PurchaseItem style={{ alignSelf: "center" }}>
-                <TickIcon />
-                <span>Unlimited Users</span>
-              </PurchaseItem>
-
-              <PurchaseItem style={{ alignSelf: "center" }}>
-                <TickIcon />
-                <span>MAO and Rehab Calculator</span>
-              </PurchaseItem>
-              <PurchaseItem style={{ alignSelf: "center" }}>
-                <TickIcon />
-                <span>Automatic Electronic Signatures ( JVS, Addendums, Purchase, etc)</span>
-              </PurchaseItem>
-              <PurchaseItem style={{ alignSelf: "center" }}>
-                <TickIcon />
-                <span>Campaign KPI Tracking</span>
-              </PurchaseItem>
-               <PurchaseItem style={{ alignSelf: "center" }}>
-                <TickIcon />
-                <span>Customizable Drip Campaigns</span>
-              </PurchaseItem>
-              <PurchaseItem style={{ alignSelf: "center" }}>
-                <TickIcon />
-                <span>Zillow Property Integration</span>
-              </PurchaseItem>
-              <PurchaseItem style={{ alignSelf: "center" }}>
-                <TickIcon />
-                <span>Automated Team Tasks</span>
-              </PurchaseItem>
               <PurchaseItem style={{ alignSelf: "center" }}>
                 <TickIcon />
                 <span>Centralize all communication in one place</span>
@@ -518,100 +497,18 @@ const HomePage = () => {
               <BookBDemo onClick={() => setIsAnnual(true)} inverted={!isAnnual}>
                 Annual
               </BookBDemo>              
-            </ButtonRow>
-
-            {/* <ButtonRow>
-              <Button2
-                bgColor="white"
-                text="Start Here"
-                borderColor="white"
-                onClick={() => history.push("/register")}
-              />
-              <BookADemo
-                onClick={() =>
-                  (window.location = "http://calendly.com/simplifyrei")
-                }
-              >
-                Book A Demo
-              </BookADemo>              
-            </ButtonRow> */}
+            </ButtonRow>          
 
             <Text col="white" size="17px" weight="500" marg="40px 10px 20px">
               $497 Setup Fee Required
             </Text>
-            <Text col="white" size="14px">
+            <Text col="white" size="14px" ta='center'>
               Non-Refundable Setup Fee. SimplifyREI Concierge will integrate all
               of your lead sources and take you through an in-depth walkthrough
               of your system.
             </Text>
-          </PurchaseCard>
-
-          {/*
-            <PurchaseCard bgColor={theme.BLACK_5}>
-              <Annually
-                width='60'
-                height='60'
-                style={{ marginBottom: '40px' }}
-              />
-
-              <Heading
-                level={2}
-                col='white'
-                size='48px'
-                marg='0 0 16px 0'
-                ta='center'
-              >
-                Annually
-              </Heading>
-
-              <Text
-                col='white'
-                size='22px'
-                lineHeight='34px'
-                marg='0 0 12px 0'
-                ta='center'
-                opacity='0.8'
-              >
-                In vel et et pharetra elementum, amet, phasellus morbi
-                eu. Senectus dui in.
-              </Text>
-
-              <Text
-                col='white'
-                size='36px'
-                ta='center'
-                marg='0 0 13px 0'
-                pos='relative'
-              >
-                <DollarSpan>$</DollarSpan> 2500/year
-              </Text>
-
-              <StyledDiv marg='0 0 50px 0' flexDirection='column'>
-                <PurchaseItem>
-                  <TickIcon />
-                  <span>Habitasse in id.</span>
-                </PurchaseItem>
-
-                <PurchaseItem>
-                  <TickIcon />
-                  <span>Facilisis odio.</span>
-                </PurchaseItem>
-
-                <PurchaseItem>
-                  <TickIcon />
-                  <span>Sit aliquet rutrum purus.</span>
-                </PurchaseItem>
-              </StyledDiv>
-
-              <Button2
-                borderColor='white'
-                color='white'
-                bgColor='transparent'
-                text='Purchase'
-                showArrow
-              />
-            </PurchaseCard>
-          */}
+          </PurchaseCard>          
+          <StyledDisplayImg src={DisplayImg} />
         </StyledDiv>
       </PurchaseSection>
 
