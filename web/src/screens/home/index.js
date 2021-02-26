@@ -14,23 +14,11 @@ import {
 import SSMain from "../../assets/SS-db.jpg";
 import Block1 from "../../assets/Block1.png";
 import Block3 from "../../assets/Block3.png";
-import Mac from "../../assets/mac.png";
-import Block5 from "../../assets/Block5.png";
-import Monthly from "../../assets/Monthly";
-import Block4 from "../../assets/Block4.png";
-import HomeTrees from "../../assets/HomeTrees";
-import Annually from "../../assets/Annually";
 import TickIcon from "../../assets/TickIcon";
 import DisplayImg from "../../assets/displayScreen.png";
-import Pin from "../../assets/Pin.png";
-import Pricing from "./Pricing";
-import Table from "../../assets/Table.png";
-import Garden from "../../assets/Garden.png";
 import LongArrowDownIcon from "../../assets/LongArrowDownIcon";
-import DataSS from "../../assets/data-ss.jpg";
-
 import Faq from "./Faq";
-import Customers from "./Customers";
+
 
 const ImageWrapper = styled.div`
   width: 100%;
@@ -128,6 +116,7 @@ const PurchaseCard = styled.div`
   ${window.innerWidth < 769 &&
   css`
     padding: 0 15px;
+    max-width: 100%;
   `}
 `;
 
@@ -221,6 +210,10 @@ const StyledDisplayImg = styled.img`
     position: absolute;
     bottom: -20px;
     right: 0px;
+    ${window.innerWidth < 769 &&
+      css`
+        position: relative;
+      `}
 `;
 
 const sectionThreeTitles = [
