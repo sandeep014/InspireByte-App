@@ -533,7 +533,7 @@ const HomePage = () => {
         </StyledDiv>
       </Section>
 
-      <Section bgImg={Block3} pad="80px 20px">
+      <Section bgImg={Block3} bgColor={'#aaa'} pad="80px 20px">
         <HoopsTitle level={3} size="2rem" col="white" ta="center" wid="100%">
           SIMPLE FOLLOW-UP FOR REAL ESTATE INVESTORS
           <BookBDemo onClick={() => (window.location = "https://calendly.com/simplifyrei/30-minute-demo")}>BOOK A DEMO</BookBDemo>
