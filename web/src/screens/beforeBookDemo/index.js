@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import PhoneInput from "react-phone-number-input";
+import { Link } from "react-router-dom";
 import { CSSTransition, SwitchTransition } from "react-transition-group";
 import "./beforeDemo.css";
 import "react-phone-number-input/style.css";
@@ -54,7 +55,7 @@ const SurveyQuestionEmailInput = ({ onSubmit }) => {
   return (
     <TextInputScaffold onSubmit={handleSubmit} error={error}>
       <CommonTextInputField
-        type="text"
+        type="email"
         onSubmit={handleSubmit}
         value={value}
         setValue={setValue}
@@ -73,7 +74,7 @@ const SurveyQuestionTextInput = ({ onSubmit }) => {
   return (
     <TextInputScaffold onSubmit={handleSubmit}>
       <CommonTextInputField
-        type="email"
+        type="text"
         onSubmit={handleSubmit}
         value={value}
         setValue={setValue}
@@ -289,16 +290,18 @@ export const BasicSurvey = () => {
       </div>
 
       {allAnswered && questionIndex === questions.length - 1 && (
-        <div className="survey-submit">
-          <span
-            className="btn"
-            onClick={() =>
-              (window.location = "http://calendly.com/simplifyrei")
-            }
-          >
-            Submit
-          </span>
-        </div>
+        <Link to="/calendly">
+          <div className="survey-submit">
+            <span
+              className="btn"
+              onClick={() =>
+                (window.location = "http://calendly.com/simplifyrei")
+              }
+            >
+              Submit
+            </span>
+          </div>
+        </Link>        
       )}
 
       <div className="survey-controls">

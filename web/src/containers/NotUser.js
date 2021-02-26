@@ -9,6 +9,7 @@ import HomePage from "../screens/home";
 import Agreement from "../screens/agreement/Agreement";
 import Privacy from "../screens/privacy/Privacy";
 import { BasicSurvey } from "../screens/beforeBookDemo";
+import Calendly from "../screens/beforeBookDemo/calendly";
 
 const NotUser = () => (
   <Switch>
@@ -20,6 +21,7 @@ const NotUser = () => (
     <Route path="/forgotPassword" component={ForgotPassword} />
     <Route path="/resetPassword/:token" component={ResetPassword} />
     <Route path="/bookDemo" component={BasicSurvey} />
+    <Route path="/calendly" component={Calendly} />
   </Switch>
 );
 

@@ -325,14 +325,9 @@ const HomePage = () => {
               onClick={() => history.push("/register")}
               textButton={theme.BLUE_1}
             />
-
-            <BookADemo
-              onClick={() =>
-                (window.location = "http://calendly.com/simplifyrei")
-              }
-            >
-              Book A Demo
-            </BookADemo>
+            <Link to="/bookDemo">
+              <BookADemo>Book A Demo</BookADemo>
+            </Link>
           </ButtonRow>
 
           <LongArrowDownIcon
@@ -417,14 +412,9 @@ const HomePage = () => {
                 color="white"
                 onClick={() => history.push("/register")}
               />
-              <BookADemo
-                inverted
-                onClick={() =>
-                  (window.location = "http://calendly.com/simplifyrei")
-                }
-              >
-                Book A Demo
-              </BookADemo>
+              <Link to="/bookDemo">
+                <BookADemo inverted>Book A Demo</BookADemo>
+              </Link>
             </ButtonRow>
           </StyledDiv>
         </StyledDiv>
@@ -529,7 +519,9 @@ const HomePage = () => {
       <Section bgImg={Block3} bgColor={'#aaa'} pad="80px 20px">
         <HoopsTitle level={3} size="2rem" col="white" ta="center" wid="100%">
           SIMPLE FOLLOW-UP FOR REAL ESTATE INVESTORS
-          <BookBDemo onClick={() => (window.location = "https://calendly.com/simplifyrei/30-minute-demo")}>BOOK A DEMO</BookBDemo>
+          <Link to="/bookDemo">
+            <BookBDemo>BOOK A DEMO</BookBDemo>
+          </Link>
         </HoopsTitle>
         
       </Section>
