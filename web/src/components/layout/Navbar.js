@@ -74,11 +74,11 @@ const StyledImage = styled.img`
   height: 31px;
 `;
 
-/*const NavButtonRow = styled(StyledDiv)`
+const NavButtonRow = styled(StyledDiv)`
   button {
     display: none;
   }
-`;*/
+`;
 
 const MobileNavbar = () => (
   <div>
