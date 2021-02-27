@@ -76,7 +76,7 @@ const StyledImage = styled.img`
 
 const NavButtonRow = styled(StyledDiv)`
   button {
-    display: none;
+    display: block;
   }
 `;
 
