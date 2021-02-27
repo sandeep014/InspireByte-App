@@ -473,11 +473,11 @@ const HomePage = () => {
             </StyledDiv>
 
             <ButtonRow>
-              <BookBDemo onClick={() => setIsAnnual(false); () = > history.push("/register");} inverted={isAnnual}>
+              <BookBDemo onClick={() => setIsAnnual(false)} inverted={isAnnual}>
                 Monthly
               </BookBDemo>
 
-              <BookBDemo onClick={() => setIsAnnual(true); () => history.push("/register");} inverted={!isAnnual}>
+              <BookBDemo onClick={() => setIsAnnual(true)} inverted={!isAnnual}>
                 Annual
               </BookBDemo>              
             </ButtonRow>          
