@@ -56,12 +56,12 @@ const BookADemo = styled.button`
 
 const BookBDemo = styled.button`
   border: ${(props) =>
-    props.inverted ? "3px solid white" : `3px solid ${theme.BLUE_1}`};
+    props.inverted ? `3px solid ${theme.BLUE_1}` : "3px solid white"};
   height: 50px;
   border-radius: 4px;
-  background: ${(props) => (props.inverted ? "white" : `${theme.BLUE_1}`)};
+  background: ${(props) => (props.inverted ? `${theme.BLUE_1}` : "white")};
   width: 200px;
-  color: ${(props) => (props.inverted ? `${theme.BLUE_1}` : "white")};
+  color: ${(props) => (props.inverted ? "white" : `${theme.BLUE_1}`)};
   font-size: 18px;
   font-weight: 500;
   margin:0 30px;
@@ -473,11 +473,11 @@ const HomePage = () => {
             </StyledDiv>
 
             <ButtonRow>
-              <BookBDemo onClick={() => setIsAnnual(false)} inverted={isAnnual}>
+              <BookBDemo onClick={() => setIsAnnual(false) history.push("/register")} inverted={isAnnual}>
                 Monthly
               </BookBDemo>
 
-              <BookBDemo onClick={() => setIsAnnual(true)} inverted={!isAnnual}>
+              <BookBDemo onClick={() => setIsAnnual(true) history.push("/register")} inverted={!isAnnual}>
                 Annual
               </BookBDemo>              
             </ButtonRow>          
