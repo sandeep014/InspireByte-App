@@ -456,8 +456,38 @@ const HomePage = () => {
             >
               {isAnnual ? '$2197/yr' : '$199/mo'}
             </Text>
+            <Text
+              col={theme.WHITE}
+              size="16px"
+              marg="0 0 13px 0"
+              pos="relative">We defer your first monthly payment of $199 for 10 days :)
+            </Text>
 
             <StyledDiv marg="0 0 50px 0" flexDirection="column">
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>Unlimited Users</span>
+              </PurchaseItem>
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>MAO and Rehab Calculator</span>
+              </PurchaseItem>
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>Automatic Electronic Signatures ( JVS, Addendums, Purchase, etc)</span>
+              </PurchaseItem>
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>Campaign KPI Tracking</span>
+              </PurchaseItem>
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>Customizable Drip Campaigns</span>
+              </PurchaseItem>
+              <PurchaseItem style={{ alignSelf: "center" }}>
+                <TickIcon />
+                <span>Automated Team Tasks</span>
+              </PurchaseItem>
               <PurchaseItem style={{ alignSelf: "center" }}>
                 <TickIcon />
                 <span>Centralize all communication in one place</span>
@@ -468,16 +498,25 @@ const HomePage = () => {
               </PurchaseItem>
               <PurchaseItem style={{ alignSelf: "center" }}>
                 <TickIcon />
-                <span>1 hour onboarding with our awesome team</span>
+                <span>1 hour onboarding and training</span>
               </PurchaseItem>
             </StyledDiv>
 
             <ButtonRow>
-              <BookBDemo onClick={() => setIsAnnual(false)} inverted={isAnnual}>
+              <BookBDemo onClick={() => { 
+                setIsAnnual(false)
+                history.push("/register")
+                }
+                } inverted={isAnnual}>
                 Monthly
               </BookBDemo>
 
-              <BookBDemo onClick={() => setIsAnnual(true)} inverted={!isAnnual}>
+              <BookBDemo onClick={
+                () => {
+                setIsAnnual(true)
+                history.push("/register")
+                }
+                } inverted={!isAnnual}>
                 Annual
               </BookBDemo>              
             </ButtonRow>          

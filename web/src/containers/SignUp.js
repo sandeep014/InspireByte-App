@@ -3,7 +3,8 @@ import { connect } from "react-redux";
 import styled, { css } from "styled-components";
 import { 
   Container, 
-  Text, 
+  Text,
+  Button2, 
   SignupPaymentForm, 
   Section,
   StyledDiv,
@@ -17,6 +18,7 @@ import Monthly from "../assets/Monthly";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import AddCardBG from "../assets/card-bg.png";
+import DisplayImg from "../assets/displayScreen.png";
 
 const stripe = loadStripe(process.REMOVED.REACT_APP_REMOVED_PK);
 
@@ -32,7 +34,15 @@ const ButtonRow = styled(StyledDiv)`
     align-items: center;
   `}
 `;
-
+const StyledDisplayImg = styled.img`
+    position: absolute;
+    bottom: -20px;
+    right: 0px;
+    ${window.innerWidth < 769 &&
+      css`
+        position: relative;
+      `}
+`;
 const BookBDemo = styled.button`
   border: ${(props) =>
     props.inverted ? "3px solid white" : `3px solid ${theme.BLUE_90}`};
@@ -52,17 +62,18 @@ const BookBDemo = styled.button`
 
 
 const PurchaseCard = styled.div`
-  padding: 100px 145px;
+  padding: 50px 145px;
   background-color: ${(props) => props.bgColor && props.bgColor};
+  max-width: 60%;
   display: flex;
   flex: 1;
-  flex-direction: column;
-  justify-content: center;
+  flex-direction: column;  
   align-items: center;
 
   ${window.innerWidth < 769 &&
   css`
     padding: 0 15px;
+    max-width: 100%;
   `}
 `;
 
@@ -82,7 +93,7 @@ const PurchaseItem = styled.div`
 
 const Signup = ({ logout }) => {
   const [method, setMethod] = useState('monthly');
-
+  const [isAnnual, setIsAnnual] = useState(false);
   function scrollToCard() {
     const location = document.getElementById("card-section");
 
@@ -105,10 +116,10 @@ const Signup = ({ logout }) => {
         <StyledDiv
           bgSize="100% 100%"
           bgImg={require("../assets/Pricing.png")}
+          bgColor={'#aaa'}
+          position="relative"
         >
           <PurchaseCard>
-            <Monthly width="60" height="60" style={{ marginBottom: "40px" }} />
-
             <Heading
               level={2}
               col="white"
@@ -116,17 +127,23 @@ const Signup = ({ logout }) => {
               marg="0 0 16px 0"
               ta="center"
             >
-              {method ==='annual' ? 'Annually' : 'Monthly'}
+              {isAnnual ? 'Annually' : 'Monthly'}
             </Heading>
 
             <Text
-              col={theme.BLUE_90}
+              col={theme.BLUE_1}
               size="36px"
               ta="center"
               marg="0 0 13px 0"
               pos="relative"
             >
-              {method ==='annual' ? '$2197/yr' : '$199/mo'}
+              {isAnnual ? '$2197/yr' : '$199/mo'}
+            </Text>
+            <Text
+              col={theme.WHITE}
+              size="16px"
+              marg="0 0 13px 0"
+              pos="relative">We defer your first monthly payment of $199 for 10 days :)
             </Text>
 
             <StyledDiv marg="0 0 50px 0" flexDirection="column">
@@ -134,7 +151,6 @@ const Signup = ({ logout }) => {
                 <TickIcon />
                 <span>Unlimited Users</span>
               </PurchaseItem>
-
               <PurchaseItem style={{ alignSelf: "center" }}>
                 <TickIcon />
                 <span>MAO and Rehab Calculator</span>
@@ -147,13 +163,9 @@ const Signup = ({ logout }) => {
                 <TickIcon />
                 <span>Campaign KPI Tracking</span>
               </PurchaseItem>
-               <PurchaseItem style={{ alignSelf: "center" }}>
-                <TickIcon />
-                <span>Customizable Drip Campaigns</span>
-              </PurchaseItem>
               <PurchaseItem style={{ alignSelf: "center" }}>
                 <TickIcon />
-                <span>Zillow Property Integration</span>
+                <span>Customizable Drip Campaigns</span>
               </PurchaseItem>
               <PurchaseItem style={{ alignSelf: "center" }}>
                 <TickIcon />
@@ -169,7 +181,7 @@ const Signup = ({ logout }) => {
               </PurchaseItem>
               <PurchaseItem style={{ alignSelf: "center" }}>
                 <TickIcon />
-                <span>1 hour onboarding with our awesome team</span>
+                <span>1 hour onboarding and training</span>
               </PurchaseItem>
             </StyledDiv>
 
@@ -181,16 +193,18 @@ const Signup = ({ logout }) => {
               <BookBDemo onClick={() => selectMethod('annual')} inverted={method === 'annual'}>
                 Annual
               </BookBDemo>              
-            </ButtonRow>
+            </ButtonRow>          
+
             <Text col="white" size="17px" weight="500" marg="40px 10px 20px">
               $497 Setup Fee Required
             </Text>
-            <Text col="white" size="14px">
+            <Text col="white" size="14px" ta='center'>
               Non-Refundable Setup Fee. SimplifyREI Concierge will integrate all
               of your lead sources and take you through an in-depth walkthrough
               of your system.
             </Text>
-          </PurchaseCard>         
+          </PurchaseCard>          
+          <StyledDisplayImg src={DisplayImg} />
         </StyledDiv>
       </PurchaseSection>
       <Section id="card-section" bgImg={AddCardBG} pad="100px 0 200px">
