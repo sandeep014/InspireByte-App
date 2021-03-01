@@ -208,6 +208,11 @@ const questions = [
     inputTaker: SurveyQuestionTextInput,
   },
   {
+    title: "What is your last name?",
+    type: quesitonTypes.TEXT_INPUT,
+    inputTaker: SurveyQuestionTextInput,
+  },
+  {
     title: "Your email address?",
     type: quesitonTypes.TEXT_INPUT,
     inputTaker: SurveyQuestionEmailInput,
