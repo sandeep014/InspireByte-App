@@ -197,12 +197,12 @@ const HoopsTitle = styled(Heading)`
 `;
 
 const ButtonRow = styled(StyledDiv)`
-  ${window.innerWidth < 769 &&
-  css`
+  position: relatvie;
+  @media (max-width: 768px) {
     display: flex;
     flex-direction: column;
     align-items: center;
-  `}
+  }
 `;
 
 

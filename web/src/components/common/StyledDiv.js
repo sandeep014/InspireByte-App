@@ -21,20 +21,22 @@ const StyledDiv = styled.div`
   background-color: ${props => props.bgColor && props.bgColor};
   height: ${props => props.ht && props.ht};
   flex-wrap: wrap;
-  background-size: ${props => props.bgSize && props.bgSize}
+  background-size: ${props => props.bgSize && props.bgSize};
   position: ${props => props.position && props.position};
 
-  ${window.innerWidth < 769 && css`
+  @media (max-width: 768px) {
     align-items: center;
     padding: 15px 0;
     justify-content: center;
     display: flex;
+    flex-flow: row wrap;
     margin: 0;
 
     button {
       margin: 10px 0;
     }
-  `}
+  }    
+
 `
 export default StyledDiv
 

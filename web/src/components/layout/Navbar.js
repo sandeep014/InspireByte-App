@@ -78,10 +78,9 @@ const NavButtonRow = styled(StyledDiv)`
   button {
     display: block;
   }
-  ${window.innerWidth < 769 &&
-    css`
-      display: none;
-    `}
+  @media (max-width: 768px) {
+    display: none;
+  }
 `;
 
 const MobileNavbar = () => (
