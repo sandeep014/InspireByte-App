@@ -12,6 +12,7 @@ export default app => {
         // so we tell app not to try auth with JWT
         path: [
           '/',
+          '/api/docusign/esignature',
           '/api/users/login',
           '/api/users/signup',
           '/api/users/sendCode',

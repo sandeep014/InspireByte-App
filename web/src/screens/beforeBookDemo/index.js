@@ -41,10 +41,8 @@ const SurveyQuestionEmailInput = ({ onSubmit }) => {
   const [value, setValue] = useState("");
 
   const handleSubmit = (value) => {
-    const isValidEmail = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/.test(
-      value
-    );
-
+    const mailReg = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+    const isValidEmail = mailReg.test(value)
     if (isValidEmail) {
       setError("");
       onSubmit(value);
@@ -56,9 +54,9 @@ const SurveyQuestionEmailInput = ({ onSubmit }) => {
     <TextInputScaffold onSubmit={handleSubmit} error={error}>
       <CommonTextInputField
         type="email"
-        onSubmit={handleSubmit}
         value={value}
         setValue={setValue}
+        onSubmit={handleSubmit}
         onBl
       />
     </TextInputScaffold>
@@ -247,7 +245,6 @@ export const BasicSurvey = () => {
   const [answers, setAnswers] = useState(
     new Array(questions.length).fill(undefined)
   );
-
   const handleAnswerSubmit = (index, answer) => {
     let newAnswer = [...answers];
     newAnswer[index] = answer;
@@ -277,6 +274,10 @@ export const BasicSurvey = () => {
 
   const allAnswered = answers.findIndex((an) => an === undefined) === -1;
 
+  const submitAnswers = (answers) => {
+    alert(answers)
+  }
+
   return (
     <div className="survey-wrapper">
       <div className="questions-list" style={contentStyle}>
@@ -295,7 +296,7 @@ export const BasicSurvey = () => {
       </div>
 
       {allAnswered && questionIndex === questions.length - 1 && (
-        <Link to="/calendly">
+        <Link to="/calendly" onClick={submitAnswers}>
           <div className="survey-submit">
             <span className="btn">Submit</span>
           </div>
